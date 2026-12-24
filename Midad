@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduForge Studio — المنصة التعليمية المتكاملة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1E3A8A;
+      --primary-dark: #152a66;
+      --accent: #D97706;
+      --accent-hover: #b45309;
+      --success: #059669;
+      --danger: #DC2626;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* الشريط العلوي */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.2); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* الحاوية والبطاقات */
+    .container { max-width: 1060px; margin: 22px auto; padding: 0 16px 40px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2, h3 { margin: 0 0 12px; color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,138,0.12); }
+    textarea { min-height: 85px; resize: vertical; }
+
+    /* الأزرار والشارات */
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .badge {
+      display: inline-block;
+      background: #EEF2FF;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* عناصر الأسئلة */
+    .q-item {
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #F8FAFC;
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .opt-list { margin: 6px 0; padding-right: 18px; font-size: 14px; }
+    .opt-correct { color: var(--success); font-weight: 700; }
+
+    /* الجداول والإحصاءات */
+    .kpi-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--primary); color: #fff; font-weight: 700; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    /* رسائل التنبيه */
+    .result-banner {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+    #toast.show { opacity: 1; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 150;
+      place-items: center;
+      padding: 16px;
+    }
+    .radio-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; font-weight: 600; }
+    .radio-row input { width: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== الشريط العلوي ==================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span>EduForge Studio</span>
+      <span class="brand-badge">MVP</span>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="builder">1. إنشاء الاختبار</button>
+      <button class="tab-btn" data-tab="student">2. حل الطالب</button>
+      <button class="tab-btn" data-tab="stats">3. الإحصاءات</button>
+      <button class="tab-btn" data-tab="studio">4. التلخيص وتحضير الجلسة</button>
+    </nav>
+
+    <div id="authControls" style="display:flex; align-items:center; gap:8px;">
+      <span id="teacherBadge" style="display:none; font-size:12px; background:rgba(255,255,255,0.16); padding:4px 10px; border-radius:999px;"></span>
+      <button type="button" class="tab-btn" id="openLoginBtn">دخول المعلم</button>
+      <button type="button" class="tab-btn" id="logoutBtn" style="display:none; border-color:#FCA5A5; color:#FECACA;">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. إنشاء الاختبار ==================== -->
+    <section id="panel-builder" class="panel active">
+      <div class="card">
+        <h2>بيانات الاختبار</h2>
+        <div class="grid-3">
+          <div>
+            <label for="examTitle">عنوان الاختبار</label>
+            <input id="examTitle" type="text" placeholder="مثال: اختبار الوحدة الأولى - فيزياء" />
+          </div>
+          <div>
+            <label for="examSubject">المادة / الصف</label>
+            <input id="examSubject" type="text" placeholder="مثال: ثالث ثانوي علمي" />
+          </div>
+          <div>
+            <label for="examDuration">المدة</label>
+            <input id="examDuration" type="text" placeholder="مثال: 30 دقيقة" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="saveExamBtn" type="button">حفظ الاختبار</button>
+          <button class="btn btn-accent" id="copyShareBtn" type="button">نسخ رابط الطالب</button>
+          <button class="btn btn-outline" id="exportDocBtn" type="button">تصدير نسخة Word بسيطة (.doc)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>إضافة سؤال جديد</h3>
+        <div class="grid-3">
+          <div>
+            <label for="qType">نوع السؤال</label>
+            <select id="qType">
+              <option value="mcq">اختيار من متعدد</option>
+              <option value="tf">صح / خطأ</option>
+              <option value="essay">سؤال مقالي</option>
+            </select>
+          </div>
+          <div>
+            <label for="qPoints">الدرجة</label>
+            <input id="qPoints" type="number" min="1" step="0.5" value="2" />
+          </div>
+          <div id="tfAnswerWrap" style="display:none;">
+            <label for="qTfCorrect">الإجابة الصحيحة</label>
+            <select id="qTfCorrect">
+              <option value="true">صح</option>
+              <option value="false">خطأ</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label for="qPrompt">نص السؤال</label>
+          <textarea id="qPrompt" placeholder="اكتب نص السؤال هنا..."></textarea>
+        </div>
+
+        <div id="mcqOptionsWrap" style="margin-top:10px;">
+          <div class="grid-2">
+            <div><label>الخيار أ</label><input id="opt0" type="text" placeholder="الخيار الأول" /></div>
+            <div><label>الخيار ب</label><input id="opt1" type="text" placeholder="الخيار الثاني" /></div>
+            <div><label>الخيار ج</label><input id="opt2" type="text" placeholder="الخيار الثالث" /></div>
+            <div><label>الخيار د</label><input id="opt3" type="text" placeholder="الخيار الرابع" /></div>
+          </div>
+          <div style="max-width:220px; margin-top:8px;">
+            <label for="qMcqCorrect">رقم الخيار الصحيح</label>
+            <select id="qMcqCorrect">
+              <option value="0">أ</option>
+              <option value="1">ب</option>
+              <option value="2">ج</option>
+              <option value="3">د</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="essayNoteWrap" style="display:none; margin-top:10px;">
+          <label for="qEssayNote">نموذج الإجابة / معيار التصحيح للمعلم</label>
+          <textarea id="qEssayNote" placeholder="اكتب النقاط الأساسية المطلوبة في إجابة الطالب..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-success" id="addQuestionBtn" type="button">+ إضافة السؤال للاختبار</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">الأسئلة الحالية</h3>
+          <span class="badge" id="questionsCountBadge">0 أسئلة</span>
+        </div>
+        <div id="builderQuestionsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. حل الطالب ==================== -->
+    <section id="panel-student" class="panel">
+      <div class="card">
+        <h2 id="studentExamTitle">اختبار جديد</h2>
+        <p id="studentExamMeta" style="color:var(--muted); margin:0 0 14px; font-size:13px;"></p>
+
+        <form id="studentExamForm">
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div>
+              <label for="studentName">الاسم الكامل</label>
+              <input id="studentName" type="text" required placeholder="مثال: أحمد علي" />
+            </div>
+            <div>
+              <label for="studentId">الشعبة / الرقم الجامعي</label>
+              <input id="studentId" type="text" required placeholder="مثال: شعبة أ - 104" />
+            </div>
+          </div>
+
+          <div id="studentQuestionsList"></div>
+
+          <div class="actions">
+            <button class="btn btn-accent" type="submit">تسليم الإجابات</button>
+          </div>
+        </form>
+
+        <div id="studentResultBox"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. الإحصاءات ==================== -->
+    <section id="panel-stats" class="panel">
+      <div class="card">
+        <h2>ملخص الأداء</h2>
+        <div class="grid-3">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiTotalSubs">0</div>
+            <div class="kpi-lbl">عدد التسليمات</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiAvgScore">0%</div>
+            <div class="kpi-lbl">متوسط النسبة المئوية</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiPendingEssay">0</div>
+            <div class="kpi-lbl">بانتظار تصحيح المقالي</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline teacher-only" id="clearSubsBtn" type="button">مسح سجل المحاولات (للتجربة)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>سجل الطلاب والنتائج</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>الرمز/الشعبة</th>
+                <th>الدرجة</th>
+                <th>النسبة</th>
+                <th>وقت التسليم</th>
+                <th>الحالة / التصحيح</th>
+              </tr>
+            </thead>
+            <tbody id="submissionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. التلخيص وتحضير الجلسة ==================== -->
+    <section id="panel-studio" class="panel">
+      <div class="card">
+        <h2>إدخال محتوى الدرس أو الملف</h2>
+        <p style="color:var(--muted); margin:0 0 12px; font-size:13px;">
+          الصق النص المستخرج من PDF / Word أو ارفع ملفاً نصياً (.txt / .md) لتوليد ملخص، خطة جلسة تعليمية، وأسئلة مقترحة.
+        </p>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="studioFileInput">رفع ملف نصي سريع (اختياري)</label>
+            <input id="studioFileInput" type="file" accept=".txt,.md" />
+          </div>
+          <div>
+            <label for="studioDuration">مدة الجلسة التعليمية</label>
+            <select id="studioDuration">
+              <option value="45 دقيقة">45 دقيقة (حصة قياسية)</option>
+              <option value="60 دقيقة">60 دقيقة</option>
+              <option value="90 دقيقة">90 دقيقة (محاضرة / ورشة)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="studioSourceText">النص الخام</label>
+        <textarea id="studioSourceText" style="min-height:150px;" placeholder="الصق نص الدرس أو الفصل هنا..."></textarea>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label for="studioLevel">المستوى الدراسي</label>
+            <select id="studioLevel">
+              <option value="إعدادي / متوسط">إعدادي / متوسط</option>
+              <option value="ثانوي" selected>ثانوي</option>
+              <option value="جامعي">جامعي</option>
+            </select>
+          </div>
+          <div>
+            <label for="studioQCount">عدد الأسئلة المقترحة</label>
+            <input id="studioQCount" type="number" min="2" max="10" value="4" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="generateSummaryBtn" type="button">توليد الملخص والمصطلحات</button>
+          <button class="btn btn-accent" id="generateLessonBtn" type="button">توليد خطة الجلسة التعليمية</button>
+          <button class="btn btn-success" id="generateQuestionsBtn" type="button">توليد أسئلة مقترحة</button>
+        </div>
+      </div>
+
+      <div class="card" id="studioSummaryCard" style="display:none;">
+        <h3>الملخص التنفيذي والمصطلحات المفتاحية</h3>
+        <div id="studioSummaryOutput"></div>
+      </div>
+
+      <div class="card" id="studioLessonCard" style="display:none;">
+        <h3>خطة الجلسة التعليمية الجاهزة</h3>
+        <div class="table-wrap" id="studioLessonOutput"></div>
+      </div>
+
+      <div class="card" id="studioQuestionsCard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">الأسئلة المقترحة من النص</h3>
+          <button class="btn btn-primary" id="pushQuestionsToBuilderBtn" type="button">إضافة الكل إلى منشئ الاختبار</button>
+        </div>
+        <div id="studioQuestionsOutput"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== نافذة تصحيح الإجابات المقالية ==================== -->
+  <div id="essayGradeModal" class="modal-backdrop">
+    <div class="card" style="width:100%; max-width:680px; max-height:88vh; overflow-y:auto; margin:0; padding:0;">
+      <div style="background:var(--primary); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+        <strong id="essayModalTitle">مراجعة الإجابات المقالية</strong>
+        <button type="button" id="closeEssayModalBtn" style="background:transparent; border:none; color:#fff; font-size:22px; cursor:pointer;">×</button>
+      </div>
+      <form id="essayGradeForm" style="padding:18px;">
+        <div id="essayModalBody"></div>
+        <div class="actions" style="justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline" id="cancelEssayGradeBtn">إلغاء</button>
+          <button type="submit" class="btn btn-success">حفظ الدرجات وتحديث المجموع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تسجيل دخول المعلم ==================== -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-labelledby="loginTitle">
+    <div class="card" style="width:100%; max-width:420px; margin:0; padding:0; overflow:hidden;">
+      <div style="background:var(--primary); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+        <strong id="loginTitle">تسجيل دخول المعلم — EduForge</strong>
+        <button type="button" id="closeLoginModalBtn" style="background:transparent; border:none; color:#fff; font-size:22px; cursor:pointer;" aria-label="إغلاق">×</button>
+      </div>
+      <form id="teacherLoginForm" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" required placeholder="teacher@example.com" autocomplete="email" />
+        </div>
+        <div>
+          <label for="loginPassword">كلمة المرور</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div id="loginErrorBox" style="display:none; font-size:13px; color:var(--danger); background:#FEE2E2; padding:8px 10px; border-radius:8px;"></div>
+        <div class="actions" style="justify-content:flex-end; margin-top:4px;">
+          <button type="button" class="btn btn-outline" id="cancelLoginBtn">إلغاء</button>
+          <button type="submit" class="btn btn-accent" id="submitLoginBtn">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- ==================== المنطق البرمجي الكامل ==================== -->
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // ضع هنا بيانات مشروعك الحقيقية في Supabase عند النشر
+    const SUPABASE_URL = window.__EDUFORGE_CONFIG__?.supabaseUrl || "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = window.__EDUFORGE_CONFIG__?.supabaseAnonKey || "YOUR_SUPABASE_ANON_KEY";
+    const isSupabaseConfigured =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("YOUR_PROJECT_REF") &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+    const supabase = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const STORAGE_KEY = "eduforge_mvp_state_v1";
+    const DEFAULT_STATE = {
+      exam: {
+        id: null,
+        title: "اختبار تجريبي — أساسيات الفيزياء",
+        subject: "الثالث الثانوي العلمي",
+        duration: "30 دقيقة",
+        shareToken: "EF-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        questions: [
+          {
+            id: "q_demo_1",
+            type: "mcq",
+            prompt: "ما وحدة قياس المقاومة الكهربائية في النظام الدولي؟",
+            options: ["الأوم", "الفولت", "الأمبير", "الواط"],
+            correctIndex: 0,
+            points: 2,
+            answerNote: "أ) الأوم"
+          },
+          {
+            id: "q_demo_2",
+            type: "tf",
+            prompt: "يزداد التيار الكهربائي كلما زادت المقاومة عند ثبات الجهد.",
+            correctBool: false,
+            points: 2,
+            answerNote: "خطأ"
+          },
+          {
+            id: "q_demo_3",
+            type: "essay",
+            prompt: "اشرح قانون أوم بإيجاز مع كتابة العلاقة الرياضية.",
+            points: 4,
+            answerNote: "التيار يتناسب طردياً مع الجهد وعكسياً مع المقاومة: I = V / R"
+          }
+        ]
+      },
+      submissions: []
+    };
+
+    let state = loadState();
+    let generatedDraftQuestions = [];
+    let activeGradingSubId = null;
+    let isTeacherAuthenticated = !isSupabaseConfigured; // في الوضع التجريبي المحلي يفتح كمعلم لتجربة كل المزايا
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // ==================== التنقل بين التبويبات وحماية الأدوار ====================
+    const TEACHER_TABS = ["builder", "stats", "studio"];
+
+    function switchTab(tab) {
+      if (TEACHER_TABS.includes(tab) && !isTeacherAuthenticated) {
+        openLoginModal();
+        showToast("هذه الشاشة مخصصة للمعلم فقط.");
+        return;
+      }
+      document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `panel-${tab}`);
+      });
+      if (tab === "builder") renderBuilder();
+      if (tab === "student") renderStudent();
+      if (tab === "stats") renderStats();
+    }
+
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function applyRoleUI(sessionInfo) {
+      isTeacherAuthenticated = Boolean(sessionInfo);
+      TEACHER_TABS.forEach((tab) => {
+        const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+        if (btn) btn.style.display = isTeacherAuthenticated ? "inline-flex" : "none";
+      });
+      document.querySelectorAll(".teacher-only").forEach((el) => {
+        el.style.display = isTeacherAuthenticated ? "" : "none";
+      });
+
+      const openLoginBtn = document.getElementById("openLoginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const teacherBadge = document.getElementById("teacherBadge");
+
+      openLoginBtn.style.display = isTeacherAuthenticated ? "none" : "inline-flex";
+      logoutBtn.style.display = isTeacherAuthenticated ? "inline-flex" : "none";
+
+      if (isTeacherAuthenticated) {
+        teacherBadge.style.display = "inline-block";
+        teacherBadge.textContent = sessionInfo?.profile?.full_name
+          ? `أهلاً، ${sessionInfo.profile.full_name}`
+          : "وضع المعلم (تجريبي)";
+      } else {
+        teacherBadge.style.display = "none";
+        switchTab("student");
+      }
+    }
+
+    // ==================== نافذة تسجيل الدخول ====================
+    const loginModal = document.getElementById("loginModal");
+    const loginErrorBox = document.getElementById("loginErrorBox");
+
+    function openLoginModal() {
+      loginErrorBox.style.display = "none";
+      loginModal.style.display = "grid";
+    }
+    function closeLoginModal() {
+      loginModal.style.display = "none";
+      document.getElementById("teacherLoginForm").reset();
+    }
+
+    document.getElementById("openLoginBtn").addEventListener("click", openLoginModal);
+    document.getElementById("closeLoginModalBtn").addEventListener("click", closeLoginModal);
+    document.getElementById("cancelLoginBtn").addEventListener("click", closeLoginModal);
+
+    document.getElementById("teacherLoginForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      loginErrorBox.style.display = "none";
+      const submitBtn = document.getElementById("submitLoginBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري التحقق...";
+
+      try {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        if (!supabase) {
+          applyRoleUI({ profile: { full_name: email.split("@")[0] || "المعلم" } });
+          closeLoginModal();
+          switchTab("builder");
+          showToast("تم الدخول بالوضع التجريبي (لم يُربط Supabase بعد).");
+          return;
+        }
+
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        const { data: profile, error: pErr } = await supabase
+          .from("users")
+          .select("full_name, role, is_active")
+          .eq("id", data.user.id)
+          .single();
+
+        if (pErr || !profile || !profile.is_active || (profile.role !== "teacher" && profile.role !== "admin")) {
+          await supabase.auth.signOut();
+          throw new Error("هذا الحساب لا يملك صلاحية الدخول كمعلم.");
+        }
+
+        applyRoleUI({ user: data.user, profile });
+        closeLoginModal();
+        switchTab("builder");
+        showToast("تم تسجيل دخول المعلم بنجاح.");
+      } catch (err) {
+        loginErrorBox.textContent = err.message || "بيانات الدخول غير صحيحة.";
+        loginErrorBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "دخول";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (supabase) await supabase.auth.signOut();
+      applyRoleUI(null);
+      showToast("تم تسجيل الخروج.");
+    });
+
+    // ==================== 1. منطق منشئ الاختبار ====================
+    const qTypeSelect = document.getElementById("qType");
+    qTypeSelect.addEventListener("change", () => {
+      const t = qTypeSelect.value;
+      document.getElementById("mcqOptionsWrap").style.display = t === "mcq" ? "block" : "none";
+      document.getElementById("tfAnswerWrap").style.display = t === "tf" ? "block" : "none";
+      document.getElementById("essayNoteWrap").style.display = t === "essay" ? "block" : "none";
+    });
+
+    function renderBuilder() {
+      document.getElementById("examTitle").value = state.exam.title || "";
+      document.getElementById("examSubject").value = state.exam.subject || "";
+      document.getElementById("examDuration").value = state.exam.duration || "";
+
+      const list = document.getElementById("builderQuestionsList");
+      const qs = state.exam.questions;
+      document.getElementById("questionsCountBadge").textContent = `${qs.length} أسئلة`;
+
+      if (!qs.length) {
+        list.innerHTML = `<p style="color:var(--muted);">لا توجد أسئلة بعد. أضف سؤالاً من النموذج أعلاه.</p>`;
+        return;
+      }
+
+      const labels = ["أ", "ب", "ج", "د"];
+      list.innerHTML = qs.map((q, idx) => {
+        let detail = "";
+        if (q.type === "mcq") {
+          detail = `<ul class="opt-list">${(q.options || []).map((o, i) =>
+            `<li class="${i === q.correctIndex ? "opt-correct" : ""}">${labels[i]}) ${o} ${i === q.correctIndex ? "✓" : ""}</li>`
+          ).join("")}</ul>`;
+        } else if (q.type === "tf") {
+          detail = `<div style="font-size:13px;">الإجابة الصحيحة: <strong class="opt-correct">${q.correctBool ? "صح" : "خطأ"}</strong></div>`;
+        } else {
+          detail = `<div style="font-size:13px; color:var(--muted);">معيار التصحيح: ${q.answerNote || "—"}</div>`;
+        }
+
+        return `
+          <div class="q-item">
+            <div class="q-head">
+              <strong>${idx + 1}. ${q.prompt}</strong>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="badge">${q.points} درجات</span>
+                <button type="button" class="btn btn-danger teacher-only" style="padding:4px 8px; font-size:11px;" data-del-q="${q.id}">حذف</button>
+              </div>
+            </div>
+            ${detail}
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-del-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.exam.questions = state.exam.questions.filter((q) => q.id !== btn.dataset.delQ);
+          saveState();
+          renderBuilder();
+          showToast("تم حذف السؤال.");
+        });
+      });
+    }
+
+    document.getElementById("addQuestionBtn").addEventListener("click", () => {
+      const type = qTypeSelect.value;
+      const prompt = document.getElementById("qPrompt").value.trim();
+      const points = Number(document.getElementById("qPoints").value) || 2;
+      if (!prompt) {
+        showToast("اكتب نص السؤال أولاً.");
+        return;
+      }
+
+      const newQ = { id: "q_" + Date.now(), type, prompt, points };
+      if (type === "mcq") {
+        newQ.options = [0, 1, 2, 3].map((i) => document.getElementById(`opt${i}`).value.trim() || `خيار ${i + 1}`);
+        newQ.correctIndex = Number(document.getElementById("qMcqCorrect").value) || 0;
+        newQ.answerNote = newQ.options[newQ.correctIndex];
+      } else if (type === "tf") {
+        newQ.correctBool = document.getElementById("qTfCorrect").value === "true";
+        newQ.answerNote = newQ.correctBool ? "صح" : "خطأ";
+      } else {
+        newQ.answerNote = document.getElementById("qEssayNote").value.trim();
+      }
+
+      state.exam.questions.push(newQ);
+      saveState();
+      document.getElementById("qPrompt").value = "";
+      document.getElementById("qEssayNote").value = "";
+      renderBuilder();
+      showToast("تمت إضافة السؤال.");
+    });
+
+    document.getElementById("saveExamBtn").addEventListener("click", () => {
+      state.exam.title = document.getElementById("examTitle").value.trim() || "اختبار بدون عنوان";
+      state.exam.subject = document.getElementById("examSubject").value.trim();
+      state.exam.duration = document.getElementById("examDuration").value.trim();
+      saveState();
+      showToast("تم حفظ الاختبار بنجاح.");
+    });
+
+    document.getElementById("copyShareBtn").addEventListener("click", () => {
+      const url = `${location.origin}${location.pathname}?exam=${state.exam.shareToken}`;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      showToast(`تم نسخ رابط الطالب: ?exam=${state.exam.shareToken}`);
+    });
+
+    document.getElementById("exportDocBtn").addEventListener("click", () => {
+      const qsHtml = state.exam.questions.map((q, i) => `
+        <p><strong>${i + 1}. ${q.prompt} (${q.points} درجات)</strong></p>
+        ${q.type === "mcq" ? `<p>${(q.options || []).map((o, idx) => `(${["أ","ب","ج","د"][idx]}) ${o}`).join(" &nbsp;&nbsp; ")}</p>` : ""}
+        ${q.type === "tf" ? `<p>( &nbsp; ) صح &nbsp;&nbsp;&nbsp; ( &nbsp; ) خطأ</p>` : ""}
+        ${q.type === "essay" ? `<p>................................................................................</p>` : ""}
+      `).join("");
+
+      const docContent = `<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${state.exam.title}</title></head><body><h1>${state.exam.title}</h1><p>${state.exam.subject} | المدة: ${state.exam.duration}</p><hr>${qsHtml}</body></html>`;
+      const blob = new Blob(["\ufeff", docContent], { type: "application/msword" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${state.exam.title.replace(/\s+/g, "_")}.doc`;
+      a.click();
+      showToast("تم تصدير ملف Word.");
+    });
+
+    // ==================== 2. منطق حل الطالب ====================
+    function renderStudent() {
+      document.getElementById("studentExamTitle").textContent = state.exam.title;
+      document.getElementById("studentExamMeta").textContent =
+        `${state.exam.subject || "عام"} • المدة المقترحة: ${state.exam.duration || "—"} • عدد الأسئلة: ${state.exam.questions.length}`;
+
+      const list = document.getElementById("studentQuestionsList");
+      const labels = ["أ", "ب", "ج", "د"];
+
+      list.innerHTML = state.exam.questions.map((q, idx) => {
+        let inputHtml = "";
+        if (q.type === "mcq") {
+          inputHtml = (q.options || []).map((o, i) => `
+            <label class="radio-row">
+              <input type="radio" name="ans_${q.id}" value="${i}" required />
+              <span>${labels[i]}) ${o}</span>
+            </label>
+          `).join("");
+        } else if (q.type === "tf") {
+          inputHtml = `
+            <label class="radio-row"><input type="radio" name="ans_${q.id}" value="true" required /> <span>صح</span></label>
+            <label class="radio-row"><input type="radio" name="ans_${q.id}" value="false" required /> <span>خطأ</span></label>
+          `;
+        } else {
+          inputHtml = `<textarea name="ans_${q.id}" placeholder="اكتب إجابتك هنا..." required></textarea>`;
+        }
+
+        return `
+          <div class="q-item">
+            <div class="q-head">
+              <strong>${idx + 1}. ${q.prompt}</strong>
+              <span class="badge">${q.points} درجات</span>
+            </div>
+            ${inputHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("studentExamForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const sid = document.getElementById("studentId").value.trim();
+
+      let autoScore = 0;
+      let autoMax = 0;
+      let essayMax = 0;
+      const questionOutcomes = {};
+      const essayAnswers = {};
+      const essayScores = {};
+
+      state.exam.questions.forEach((q) => {
+        if (q.type === "mcq") {
+          const picked = document.querySelector(`[name="ans_${q.id}"]:checked`);
+          autoMax += Number(q.points);
+          const ok = picked && Number(picked.value) === q.correctIndex;
+          if (ok) autoScore += Number(q.points);
+          questionOutcomes[q.id] = ok;
+        } else if (q.type === "tf") {
+          const picked = document.querySelector(`[name="ans_${q.id}"]:checked`);
+          autoMax += Number(q.points);
+          const ok = picked && (picked.value === "true") === Boolean(q.correctBool);
+          if (ok) autoScore += Number(q.points);
+          questionOutcomes[q.id] = ok;
+        } else if (q.type === "essay") {
+          const textVal = document.querySelector(`[name="ans_${q.id}"]`)?.value.trim() || "";
+          essayMax += Number(q.points);
+          essayAnswers[q.id] = textVal;
+          essayScores[q.id] = null;
+        }
+      });
+
+      const hasEssay = essayMax > 0;
+      state.submissions.push({
+        id: "sub_" + Date.now(),
+        studentName: name,
+        studentId: sid,
+        autoScore,
+        essayScore: 0,
+        score: autoScore,
+        maxScore: autoMax + essayMax,
+        hasEssay,
+        status: hasEssay ? "pending_review" : "graded",
+        questionOutcomes,
+        essayAnswers,
+        essayScores,
+        submittedAt: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" })
+      });
+
+      saveState();
+      ev.target.reset();
+      document.getElementById("studentResultBox").innerHTML = `
+        <div class="result-banner">
+          تم استلام إجاباتك يا ${name} بنجاح! الدرجة الأولية: ${autoScore} / ${autoMax + essayMax}
+          ${hasEssay ? " (الأسئلة المقالية بانتظار مراجعة المعلم)" : ""}
+        </div>
+      `;
+      showToast("تم تسجيل المحاولة بنجاح.");
+    });
+
+    // ==================== 3. منطق الإحصاءات وتصحيح المقالي ====================
+    function renderStats() {
+      const subs = state.submissions;
+      const count = subs.length;
+      const pending = subs.filter((s) => s.hasEssay && s.status !== "graded").length;
+      const avgPct = count
+        ? Math.round(subs.reduce((acc, s) => acc + (s.maxScore > 0 ? (s.score / s.maxScore) * 100 : 0), 0) / count)
+        : 0;
+
+      document.getElementById("kpiTotalSubs").textContent = count;
+      document.getElementById("kpiAvgScore").textContent = `${avgPct}%`;
+      document.getElementById("kpiPendingEssay").textContent = pending;
+
+      const tbody = document.getElementById("submissionsTableBody");
+      tbody.innerHTML = count
+        ? subs.map((s) => {
+            const p = s.maxScore > 0 ? ((s.score / s.maxScore) * 100).toFixed(0) : 0;
+            const statusBadge = !s.hasEssay
+              ? `<span class="badge" style="background:#ECFDF5; color:#059669;">مكتمل</span>`
+              : s.status === "graded"
+              ? `<span class="badge" style="background:#ECFDF5; color:#059669;">مُصحَّح</span> <button class="btn btn-outline" type="button" style="padding:4px 8px; font-size:12px;" data-grade-sub="${s.id}">تعديل</button>`
+              : `<span class="badge" style="background:#FEF3C7; color:#92400E;">بانتظار التصحيح</span> <button class="btn btn-accent" type="button" style="padding:4px 8px; font-size:12px;" data-grade-sub="${s.id}">تصحيح المقالي</button>`;
+
+            return `
+              <tr>
+                <td>${s.studentName}</td>
+                <td>${s.studentId}</td>
+                <td><strong>${s.score} / ${s.maxScore}</strong></td>
+                <td>${p}%</td>
+                <td>${s.submittedAt}</td>
+                <td>${statusBadge}</td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد تسليمات بعد — جرّب حل الاختبار من تبويب "حل الطالب".</td></tr>`;
+
+      tbody.querySelectorAll("[data-grade-sub]").forEach((btn) => {
+        btn.addEventListener("click", () => openEssayGradingModal(btn.dataset.gradeSub));
+      });
+    }
+
+    document.getElementById("clearSubsBtn").addEventListener("click", () => {
+      state.submissions = [];
+      saveState();
+      renderStats();
+      showToast("تم مسح سجل المحاولات.");
+    });
+
+    function openEssayGradingModal(subId) {
+      const sub = state.submissions.find((s) => s.id === subId);
+      if (!sub) return;
+      activeGradingSubId = subId;
+      document.getElementById("essayModalTitle").textContent = `تصحيح مقالي — ${sub.studentName} (${sub.studentId})`;
+
+      const essayQuestions = state.exam.questions.filter((q) => q.type === "essay");
+      document.getElementById("essayModalBody").innerHTML = essayQuestions.map((q, idx) => {
+        const studentText = sub.essayAnswers?.[q.id] || "— لم يكتب الطالب إجابة —";
+        const savedScore = sub.essayScores?.[q.id];
+        return `
+          <div class="q-item" style="margin-bottom:14px;">
+            <div class="q-head">
+              <strong>${idx + 1}. ${q.prompt}</strong>
+              <span class="badge">الدرجة القصوى: ${q.points}</span>
+            </div>
+            <div style="font-size:13px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px;">
+              <div style="color:var(--muted); font-size:12px; font-weight:700; margin-bottom:4px;">إجابة الطالب:</div>
+              <div>${studentText}</div>
+            </div>
+            <div style="font-size:12px; color:var(--accent); margin-bottom:8px;">
+              <strong>نموذج المعلم:</strong> ${q.answerNote || "—"}
+            </div>
+            <div style="max-width:180px;">
+              <label for="grade_${q.id}">الدرجة الممنوحة (0 إلى ${q.points})</label>
+              <input id="grade_${q.id}" type="number" min="0" max="${q.points}" step="0.5"
+                value="${savedScore !== null && savedScore !== undefined ? savedScore : 0}" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("essayGradeModal").style.display = "grid";
+    }
+
+    function closeEssayModal() {
+      document.getElementById("essayGradeModal").style.display = "none";
+      activeGradingSubId = null;
+    }
+
+    document.getElementById("closeEssayModalBtn").addEventListener("click", closeEssayModal);
+    document.getElementById("cancelEssayGradeBtn").addEventListener("click", closeEssayModal);
+
+    document.getElementById("essayGradeForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const sub = state.submissions.find((s) => s.id === activeGradingSubId);
+      if (!sub) return;
+
+      let essayTotal = 0;
+      sub.essayScores = sub.essayScores || {};
+      state.exam.questions.filter((q) => q.type === "essay").forEach((q) => {
+        const val = Math.max(0, Math.min(Number(q.points), Number(document.getElementById(`grade_${q.id}`)?.value) || 0));
+        sub.essayScores[q.id] = val;
+        essayTotal += val;
+      });
+
+      sub.essayScore = essayTotal;
+      sub.score = Number(sub.autoScore || 0) + essayTotal;
+      sub.status = "graded";
+
+      saveState();
+      closeEssayModal();
+      renderStats();
+      showToast(`تم تحديث درجة ${sub.studentName} إلى ${sub.score} / ${sub.maxScore}`);
+    });
+
+    // ==================== 4. منطق التلخيص وتحضير الجلسة ====================
+    document.getElementById("studioFileInput").addEventListener("change", (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("studioSourceText").value = String(reader.result || "").trim();
+        showToast(`تم تحميل النص من: ${file.name}`);
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    function splitSentences(text) {
+      return text.replace(/\r/g, "\n").split(/(?<=[.!؟\n])\s+/).map((s) => s.trim()).filter((s) => s.length > 20);
+    }
+
+    function extractKeywords(text, limit = 6) {
+      const stopWords = new Set(["من","في","على","إلى","عن","مع","هذا","هذه","ذلك","التي","الذي","كان","يكون","بين","كما","أكثر","عند","بعد","قبل","خلال","وهو","وهي","the","and","for","with","that","this","from","are","was","have"]);
+      const counts = {};
+      text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").split(/\s+/).forEach((w) => {
+        if (w.length >= 4 && !stopWords.has(w)) counts[w] = (counts[w] || 0) + 1;
+      });
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([w]) => w);
+    }
+
+    function getValidatedSource() {
+      const text = document.getElementById("studioSourceText").value.trim();
+      if (text.length < 40) {
+        showToast("أدخل نصاً أطول (على الأقل 40 حرفاً) للتحليل.");
+        return null;
+      }
+      return text;
+    }
+
+    document.getElementById("generateSummaryBtn").addEventListener("click", () => {
+      const text = getValidatedSource();
+      if (!text) return;
+      const topSentences = splitSentences(text).slice(0, 4);
+      const keywords = extractKeywords(text, 7);
+
+      document.getElementById("studioSummaryOutput").innerHTML = `
+        <p><strong>الأفكار الرئيسية:</strong></p>
+        <ul style="margin:6px 0 12px; padding-right:20px;">${topSentences.map((s) => `<li>${s}</li>`).join("")}</ul>
+        <div><strong>المصطلحات المفتاحية:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+            ${keywords.map((k) => `<span class="badge">${k}</span>`).join("")}
+          </div>
+        </div>`;
+      document.getElementById("studioSummaryCard").style.display = "block";
+      showToast("تم توليد الملخص بنجاح.");
+    });
+
+    document.getElementById("generateLessonBtn").addEventListener("click", () => {
+      const text = getValidatedSource();
+      if (!text) return;
+      const duration = document.getElementById("studioDuration").value;
+      const level = document.getElementById("studioLevel").value;
+      const focus = extractKeywords(text, 4).join("، ") || "الأفكار الأساسية للدرس";
+
+      document.getElementById("studioLessonOutput").innerHTML = `
+        <table>
+          <thead><tr><th>المحور</th><th>الزمن المقترح</th><th>تفاصيل التنفيذ (${level})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>الأهداف التعليمية</strong></td><td>—</td><td>أن يفهم الطالب ويشرح: <strong>${focus}</strong>.</td></tr>
+            <tr><td><strong>التمهيد</strong></td><td>5 دقائق</td><td>سؤال افتتاحي يربط الدرس بواقع الطالب اليومي.</td></tr>
+            <tr><td><strong>الشرح والعرض</strong></td><td>نصف مدة (${duration})</td><td>تفكيك النص وشرح المصطلحات: ${focus} مع أمثلة.</td></tr>
+            <tr><td><strong>نشاط تفاعلي</strong></td><td>10 دقائق</td><td>عمل ثنائي لتلخيص الفكرة الرئيسية.</td></tr>
+            <tr><td><strong>التقويم الختامي</strong></td><td>5 دقائق</td><td>طرح أسئلة سريعة لقياس الاستيعاب.</td></tr>
+          </tbody>
+        </table>`;
+      document.getElementById("studioLessonCard").style.display = "block";
+      showToast("تم توليد خطة الجلسة التعليمية.");
+    });
+
+    document.getElementById("generateQuestionsBtn").addEventListener("click", () => {
+      const text = getValidatedSource();
+      if (!text) return;
+      const count = Math.max(2, Math.min(10, Number(document.getElementById("studioQCount").value) || 4));
+      const sentences = splitSentences(text);
+      const keywords = extractKeywords(text, 6);
+      generatedDraftQuestions = [];
+
+      for (let i = 0; i < count; i++) {
+        const sent = sentences[i % sentences.length] || text.slice(0, 100);
+        const kw = keywords[i % Math.max(1, keywords.length)] || "المفهوم الأساسي";
+        if (i % 3 === 0) {
+          generatedDraftQuestions.push({
+            id: "gen_" + Date.now() + "_" + i, type: "tf",
+            prompt: `بناءً على النص: "${sent.slice(0, 110)}${sent.length > 110 ? "..." : ""}" — هل هذه العبارة صحيحة؟`,
+            correctBool: true, points: 2, answerNote: "صح"
+          });
+        } else if (i % 3 === 1) {
+          generatedDraftQuestions.push({
+            id: "gen_" + Date.now() + "_" + i, type: "mcq",
+            prompt: "أي من الخيارات التالية يُعد من المصطلحات المفتاحية المرتبطة بالنص؟",
+            options: [kw, "مفهوم غير مذكور في النص", "نتيجة عشوائية", "خيار خارج السياق"],
+            correctIndex: 0, points: 2, answerNote: `أ) ${kw}`
+          });
+        } else {
+          generatedDraftQuestions.push({
+            id: "gen_" + Date.now() + "_" + i, type: "essay",
+            prompt: `اشرح بإيجاز ما المقصود بـ "${kw}" كما يظهر من سياق النص.`,
+            points: 4, answerNote: `يُقبل كل شرح دقيق يعكس معنى (${kw}).`
+          });
+        }
+      }
+
+      document.getElementById("studioQuestionsOutput").innerHTML = generatedDraftQuestions.map((q, idx) => `
+        <div class="q-item">
+          <div class="q-head"><strong>${idx + 1}. ${q.prompt}</strong><span class="badge">${q.points} درجات</span></div>
+          <div style="font-size:13px; color:var(--muted);">الإجابة المقترحة: <strong>${q.answerNote}</strong></div>
+        </div>`).join("");
+      document.getElementById("studioQuestionsCard").style.display = "block";
+      showToast(`تم توليد ${generatedDraftQuestions.length} أسئلة مقترحة.`);
+    });
+
+    document.getElementById("pushQuestionsToBuilderBtn").addEventListener("click", () => {
+      if (!generatedDraftQuestions.length) return;
+      state.exam.questions.push(...generatedDraftQuestions);
+      saveState();
+      renderBuilder();
+      showToast(`تمت إضافة ${generatedDraftQuestions.length} أسئلة إلى منشئ الاختبار.`);
+      switchTab("builder");
+    });
+
+    // ==================== التهيئة عند فتح الصفحة ====================
+    (async function init() {
+      const params = new URLSearchParams(location.search);
+      const isStudentLink = params.has("exam");
+
+      if (supabase) {
+        const { data } = await supabase.auth.getSession();
+        if (data?.session?.user) {
+          const { data: profile } = await supabase
+            .from("users")
+            .select("full_name, role, is_active")
+            .eq("id", data.session.user.id)
+            .single();
+          if (profile && profile.is_active && (profile.role === "teacher" || profile.role === "admin")) {
+            applyRoleUI({ user: data.session.user, profile });
+          } else {
+            applyRoleUI(null);
+          }
+        } else {
+          applyRoleUI(null);
+        }
+      } else {
+        // في الوضع المحلي: إذا فُتح برابط ?exam= يُعرض كطالب، وإلا يُفتح كمعلم للتجربة
+        applyRoleUI(isStudentLink ? null : { profile: { full_name: "المعلم (تجريبي)" } });
+      }
+
+      if (isStudentLink) {
+        switchTab("student");
+      } else {
+        renderBuilder();
+      }
+    })();
+  </script>
+</body>
+</html>
